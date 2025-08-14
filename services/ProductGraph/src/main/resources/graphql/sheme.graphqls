@@ -1,0 +1,39 @@
+type Query{
+    products : [Product]
+    getProductById(id : Int) : Product
+    getBasketById(id : Int) : Basket
+    getBasketByUsername (username : String) : Basket
+}
+
+
+type Mutation {
+    createProduct(product : ProductInput) : String
+    updateProduct(id : Int , product : ProductInput) : String
+    deleteProduct(id : Int) : String
+}
+
+
+
+type Product{
+    id : ID
+    name : String
+    mark : String
+    country : String
+    price : Int
+}
+
+
+type Basket {
+    id : ID
+    username : String
+    countOfProducts : Int
+}
+
+input ProductInput {
+    id : ID
+    name : String
+    mark : String
+    country : String
+    price : Int
+
+}
